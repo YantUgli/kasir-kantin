@@ -81,6 +81,14 @@
                 text-align: left;
             }
         }
+
+        .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .pager-info { color: #89958d; font-size: 14px; }
+        .pager-list { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+        .pager-list a, .pager-list span { display: block; min-width: 36px; padding: 8px 12px; text-align: center; border: 1px solid #dce5df; border-radius: 8px; color: #344e41; text-decoration: none; font-size: 14px; background: white; }
+        .pager-list a:hover { background: #f1f6f3; }
+        .pager-list .active span { background: #527c61; border-color: #527c61; color: white; font-weight: 600; }
+        .pager-list .disabled span { color: #b8c2bb; background: #f7f9f8; }
     </style>
 </head>
 
