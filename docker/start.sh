@@ -1,6 +1,12 @@
 #!/bin/sh
 set -e
 
+# File SQLite harus ada sebelum migrate (mis. di volume Fly.io).
+if [ "${DB_CONNECTION}" = "sqlite" ] && [ -n "${DB_DATABASE}" ]; then
+    mkdir -p "$(dirname "${DB_DATABASE}")"
+    touch "${DB_DATABASE}"
+fi
+
 php artisan migrate --force
 
 # Seed akun kasir hanya saat belum ada user (seeder memakai updateOrCreate,
