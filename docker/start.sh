@@ -7,6 +7,12 @@ if [ "${DB_CONNECTION}" = "sqlite" ] && [ -n "${DB_DATABASE}" ]; then
     touch "${DB_DATABASE}"
 fi
 
+# Foto upload disimpan di volume persisten, lalu di-link ke public/storage.
+PUBLIC_ROOT="${PUBLIC_DISK_ROOT:-storage/app/public}"
+mkdir -p "${PUBLIC_ROOT}"
+rm -rf public/storage
+ln -sfn "$(cd "${PUBLIC_ROOT}" && pwd)" public/storage
+
 php artisan migrate --force
 
 # Seed akun kasir hanya saat belum ada user (seeder memakai updateOrCreate,

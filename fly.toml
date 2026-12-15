@@ -17,6 +17,7 @@ primary_region = "sin"
   CACHE_STORE = "database"
   QUEUE_CONNECTION = "database"
   PORT = "10000"
+  PUBLIC_DISK_ROOT = "/data/public"
 
 [mounts]
   source = "kasir_data"
