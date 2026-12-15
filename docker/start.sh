@@ -15,4 +15,8 @@ if [ "$(php artisan tinker --execute='echo \App\Models\User::count();' | tail -n
     php artisan db:seed --class=KasirSeeder --force
 fi
 
+# Data demo (kategori, barang, transaksi contoh) diisi hanya jika belum ada barang,
+# jadi data yang sudah diubah tidak ditimpa.
+php artisan db:seed --class=DemoSeeder --force
+
 exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"

@@ -14,7 +14,7 @@ class KasirSeeder extends Seeder
             ['email' => 'kasir@kantin.com'],
             [
                 'name' => 'Kasir Kantin',
-                'password' => Hash::make('kasir12345'),
+                'password' => Hash::make(env('KASIR_PASSWORD', 'kasir12345')),
             ]
         );
     }
