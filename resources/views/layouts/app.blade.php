@@ -18,6 +18,12 @@
             gap: 20px;
         }
 
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
         .topbar-right {
             display: flex;
             align-items: center;
@@ -96,7 +102,9 @@
 
 <div class="app-container">
 
-    <aside class="sidebar">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
             <div class="brand-icon">K</div>
@@ -162,9 +170,12 @@
 
         <header class="topbar">
 
-            <div>
-                <h3>@yield('heading', 'Dashboard')</h3>
-                <p>Selamat datang di Kasir Kantin!</p>
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu">☰</button>
+                <div>
+                    <h3>@yield('heading', 'Dashboard')</h3>
+                    <p>Selamat datang di Kasir Kantin!</p>
+                </div>
             </div>
 
             <div class="topbar-right">
@@ -221,6 +232,11 @@
         document.getElementById('current-date').textContent = date;
         document.getElementById('current-time').textContent = time + ' WIB';
     }
+
+    const toggleSidebar = (open) => document.body.classList.toggle('sidebar-open', open);
+    document.getElementById('menu-toggle').addEventListener('click', () => toggleSidebar());
+    document.getElementById('sidebar-overlay').addEventListener('click', () => toggleSidebar(false));
+    document.querySelectorAll('#sidebar .menu-item').forEach(a => a.addEventListener('click', () => toggleSidebar(false)));
 
     updateDateTime();
     setInterval(updateDateTime, 1000);

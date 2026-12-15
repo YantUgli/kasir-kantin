@@ -27,6 +27,8 @@ body {
     left: 0;
     box-shadow: 3px 0 15px rgba(0,0,0,0.04);
     z-index: 10;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .brand {
@@ -82,8 +84,8 @@ body {
 }
 
 .sidebar-footer {
-    position: absolute;
-    bottom: 25px;
+    margin-top: 30px;
+    padding-bottom: 10px;
     color: #a0aaa0;
     font-size: 12px;
 }
@@ -549,22 +551,63 @@ body {
     }
 }
 
+/* Tombol menu & overlay (hanya tampil di HP) */
+.menu-toggle,
+.sidebar-overlay {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .sidebar {
-        width: 75px;
-        padding: 20px 8px;
+        width: 270px;
+        max-width: 85vw;
+        padding: 24px 18px;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 30;
     }
 
-    .brand h2,
-    .brand small,
-    .menu-label,
-    .sidebar-footer {
-        display: none;
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 40, 32, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 20;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 10px;
+        background: #eaf0e7;
+        color: #55765b;
+        font-size: 20px;
+        cursor: pointer;
     }
 
     .main-content {
-        margin-left: 75px;
-        width: calc(100% - 75px);
+        margin-left: 0;
+        width: 100%;
     }
 
     .topbar,

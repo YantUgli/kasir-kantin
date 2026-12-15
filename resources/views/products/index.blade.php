@@ -233,6 +233,8 @@
 }
 
 .stock-low {
+    display: inline-block;
+    white-space: nowrap;
     color: #d97706;
     background: #fff7e6;
     padding: 6px 9px;
@@ -240,6 +242,8 @@
 }
 
 .stock-normal {
+    display: inline-block;
+    white-space: nowrap;
     color: #36734c;
     background: #edf7ef;
     padding: 6px 9px;
