@@ -118,7 +118,7 @@
                 📁 Kategori
             </a>
 
-            <a href="{{ url('/stok') }}" class="menu-item {{ request()->is('stok*') ? 'active' : '' }}">
+            <a href="{{ route('stock.index') }}" class="menu-item {{ request()->routeIs('stock.*') ? 'active' : '' }}">
                 📊 Stok Barang
             </a>
 

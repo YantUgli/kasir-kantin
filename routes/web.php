@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\StockController;
 
 use App\Models\Product;
 use App\Models\Transaction;
@@ -76,6 +77,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('barang', ProductController::class)
         ->parameters(['barang' => 'product'])
         ->names('products');
+
+    // Stok Barang
+    Route::get('/stok', [StockController::class, 'index'])
+        ->name('stock.index');
+
+    Route::get('/stok/riwayat', [StockController::class, 'history'])
+        ->name('stock.history');
+
+    Route::post('/stok/{product}', [StockController::class, 'adjust'])
+        ->name('stock.adjust');
 
     // Kasir
     Route::get('/kasir', [CashierController::class, 'index'])
